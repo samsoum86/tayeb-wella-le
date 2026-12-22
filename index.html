@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>طايب ولا لا؟</title>
-<meta name="description" content="صوّب الكاميرا على الغلة واعرف إذا طابت. مجاني وبلا أنترنت.">
-<meta name="theme-color" content="#c8321f">
+<title>طايب ولا لا؟ دليل الغلة والخضرة</title>
+<meta name="description" content="دليل تونسي للغلة والخضرة: كيفاش تختارها، تحفظها، ووقتاش موسمها. مجاني ويخدم بلاش أنترنت.">
+<meta name="theme-color" content="#1f5c3a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -13,40 +13,58 @@
 </head>
 <body>
 <main>
-<header><img src="icon-192.png" alt=""><div><h1>طايب ولا لا؟</h1><p>اعرف الغلة طابت ولا مازالت</p></div></header>
-<div class="row" id="kinds">
-<button data-k="tom" aria-pressed="true">طماطم</button>
-<button data-k="ban" aria-pressed="false">موز</button>
-<button data-k="str" aria-pressed="false">فراولو</button>
-<button data-k="mel" aria-pressed="false">دلاع</button>
+<section id="home">
+<header><img src="icon-192.png" alt=""><div><h1>طايب ولا لا؟</h1><p>اختار من السوق وانت متهني</p></div></header>
+<input id="q" type="search" placeholder="لوّج: دلاع، سفنارية، fraise…" aria-label="لوّج على غلة ولا خضرة">
+<div class="chips" id="filters" role="group" aria-label="تصفية">
+<button data-f="all" aria-pressed="true">الكل</button>
+<button data-f="f" aria-pressed="false">غلال</button>
+<button data-f="v" aria-pressed="false">خضر</button>
+<button data-f="now" aria-pressed="false">في وقتها توّا</button>
+<button data-f="scan" aria-pressed="false">تتفحص بالكاميرا</button>
+<button data-f="fav" aria-pressed="false">المفضلة</button>
 </div>
-<section id="photo">
-<button id="go" class="wide">شغّل الكاميرا لايف</button>
-<p id="err" role="status" hidden></p>
+<p id="count" role="status"></p>
+<div id="grid"></div>
+<footer>التصاور ما تخرجش من تليفونك. المواسم تقريبية وتتبدل حسب الجهة والعام. النتيجة تقدير، وما تقلكش إذا الماكلة سليمة.</footer>
+</section>
+
+<article id="item" hidden>
+<div class="top"><a href="#" class="back">رجوع</a><button id="fav" aria-pressed="false">زيدها للمفضلة</button></div>
+<h2 id="name" tabindex="-1"></h2>
+<p id="season"></p>
+<div id="months" aria-hidden="true"></div>
+<p id="note" class="note" hidden></p>
+
+<section id="scan" hidden>
+<h3>افحص اللون</h3>
+<button id="go" class="primary">شغّل الكاميرا</button>
+<p id="err" role="alert" hidden></p>
 <div id="live" hidden>
 <div id="stage"><video id="v" playsinline muted></video><div id="ring"></div></div>
-<div id="gauge"><div id="needle"></div></div>
+<div class="gauge"><div id="needle"></div></div>
 <p id="lt" role="status"></p>
 </div>
-<div class="row">
+<div class="files">
 <label class="file">صوّر توّا<input type="file" accept="image/*" capture="environment"></label>
 <label class="file">من التليفون<input type="file" accept="image/*"></label>
 </div>
 <p id="hint">صوّر في ضو النهار، ومن بعد انزل بصبعك على وسط الحبة.</p>
 <canvas id="c" hidden></canvas>
-<div class="card" id="out" role="status" hidden></div>
+<div id="out" class="box" role="status" hidden></div>
 </section>
-<section id="melon" class="card" hidden>
-<p>ثبّت في الدلاعة وعلّم اللي تلقاه:</p>
-<label><input type="checkbox"> البقعة اللي كانت على الأرض صفرا، موش بيضا</label>
-<label><input type="checkbox"> كي تطبطب عليها الصوت غليظ ومكتوم</label>
-<label><input type="checkbox"> القشرة باهتة، موش لامعة برشا</label>
-<label><input type="checkbox"> ثقيلة على قدّها</label>
-<p id="mv" role="status"></p>
+
+<section>
+<h3>علامات باهية</h3>
+<p class="hint">علّم اللي تلقاه في الحبة.</p>
+<div id="signs"></div>
+<p id="verdict" role="status"></p>
 </section>
-<p><small>مجاني، والتصويرة ما تخرجش من تليفونك. هذا تقدير من اللون برك، وما يقلكش إذا الماكلة سليمة.</small></p>
-<footer>يخدم بلاش أنترنت بعد أول مرة</footer>
+<section><h3>رد بالك</h3><p id="bad"></p></section>
+<section><h3>كيفاش تحفظها</h3><p id="store"></p><p id="ripens"></p></section>
+</article>
 </main>
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

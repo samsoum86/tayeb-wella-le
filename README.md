@@ -1,12 +1,18 @@
 # طايب ولا لا؟ 🍅
 
-Offline, free ripeness estimate for tomatoes, bananas and strawberries from colour, plus a watermelon checklist. No AI, no server; images never leave the device.
+دليل الغلة والخضرة بالتونسي: بحث، مواسم، علامات الاختيار، الحفظ، المفضلة، وفحص اللون بالكاميرا لبعض المنتوجات. بلا سيرفر وبلا AI، ويخدم أوفلاين.
 
-## Run locally
-`python3 -m http.server` then open http://localhost:8000
+## التشغيل
+`python3 -m http.server` ثم http://localhost:8000
 
-## Deploy on Vercel
-Import the repo, Framework Preset: **Other**, no build command, then Deploy.
+## النشر (Vercel)
+Import للمشروع، Framework Preset: **Other**، من غير build command.
 
-## Limits
-Colour only: lighting and green/yellow tomato varieties can mislead it. Not a food safety check.
+## زيادة منتوج
+سطر جديد في `RAW` داخل `data.js`. باش يولّي يتفحص بالكاميرا زيد مدخل في `COLOR`.
+بعد كل تعديل بدّل رقم `CACHE` في `sw.js`.
+
+## حدود
+- فحص اللون تقدير: الضو والأنواع ينجمو يغلطوه. أوزان الألوان في `COLOR` لازمها تجربة على غلة حقيقية.
+- المواسم تقريبية.
+- ما يحكمش على سلامة الماكلة.
